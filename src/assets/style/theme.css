@@ -1,0 +1,43 @@
+﻿@theme {
+  --default-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --default-mono-font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  --breakpoint-xs: 20rem;
+  --breakpoint-sm: 36rem;
+  --breakpoint-3xl: 120rem;
+
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 1px;
+  --focus-ring-style: solid;
+  --focus-ring-color: var(--color-primary-focus-ring);
+  --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+
+  --border-width: var(--border);
+
+  --text-xs: clamp(0.7901rem, 0.7753rem + 0.0411vw, 0.8247rem);
+  --text-xs--line-height: 1.25;
+  --text-sm: clamp(0.8889rem, 0.8457rem + 0.1199vw, 0.9896rem);
+  --text-sm--line-height: 1.5;
+  --text-base: clamp(1rem, 0.9196rem + 0.2232vw, 1.1875rem);
+  --text-base--line-height: 1.5;
+  --text-lg: clamp(1.125rem, 0.9964rem + 0.3571vw, 1.425rem);
+  --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.2656rem, 1.0752rem + 0.529vw, 1.71rem);
+  --text-xl--line-height: 1.4;
+  --text-2xl: clamp(1.4238rem, 1.1546rem + 0.7478vw, 2.052rem);
+  --text-2xl--line-height: 1.33333;
+  --text-3xl: clamp(1.6018rem, 1.233rem + 1.0245vw, 2.4624rem);
+  --text-3xl--line-height: 1.2;
+  --text-4xl: clamp(1.802rem, 1.308rem + 1.3724vw, 2.9549rem);
+  --text-4xl--line-height: 1.1;
+  --text-5xl: clamp(2.0273rem, 1.3765rem + 1.8078vw, 3.5459rem);
+  --text-5xl--line-height: 1;
+  --text-6xl: clamp(2.2807rem, 1.4346rem + 2.3504vw, 4.255rem);
+  --text-6xl--line-height: 1;
+  --text-7xl: clamp(2.5658rem, 1.4771rem + 3.0241vw, 5.106rem);
+  --text-7xl--line-height: 1;
+  --text-8xl: clamp(2.8865rem, 1.4976rem + 3.858vw, 6.1272rem);
+  --text-8xl--line-height: 1;
+  --text-9xl: clamp(3.2473rem, 1.4879rem + 4.8873vw, 7.3527rem);
+  --text-9xl--line-height: 1;
+}

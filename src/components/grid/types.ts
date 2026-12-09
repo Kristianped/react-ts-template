@@ -1,0 +1,15 @@
+import type { TransformKeyWithBreakpoints } from '@/types';
+import type { RowTheme } from './row/types.ts';
+import type { ColumnTheme } from './column/types.ts';
+
+export type ContainerType = TransformKeyWithBreakpoints<'container'> & {
+  default: 'container',
+  fluid: 'container-fluid'
+};
+export type ContainerTheme = string;
+
+export type GridTheme = {
+  container: ContainerTheme;
+  row: RowTheme;
+  column: ColumnTheme;
+};

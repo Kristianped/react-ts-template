@@ -1,0 +1,52 @@
+@layer layout {
+  .error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .error-container {
+    text-align: center;
+    margin-inline: auto;
+    padding-block: 1rem;
+    padding-inline: 0.75rem;
+  }
+
+  .error-code {
+    animation: scale 2s ease-in-out infinite;
+  }
+
+  @keyframes scale {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-inline: 1rem;
+
+    .error-btn {
+      width: 240px;
+      margin-block: 1rem;
+      margin-inline-end: 1rem;
+
+      svg {
+        display: block;
+        height: 100%;
+        width: auto;
+        margin-inline-end: 0.25rem;
+      }
+    }
+  }
+
+}

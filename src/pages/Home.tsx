@@ -1,6 +1,6 @@
 ﻿import { FaTools } from '@react-icons/fontawesome5';
 
-const Home = () => {
+export const Home = () => {
   return (
     <div>
       <h3>
@@ -10,5 +10,3 @@ const Home = () => {
     </div>
   );
 };
-
-export default Home;

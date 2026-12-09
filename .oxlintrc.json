@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "react", "oxc", "import", "jsx-a11y"],
+  "jsPlugins": ["oxlint-tailwindcss"],
   "ignorePatterns": ["dist"],
   "options": {
     "typeAware": true,
@@ -37,6 +38,16 @@
         "prefer": "type-imports",
         "fixStyle": "separate-type-imports"
       }
-    ]
+    ],
+    "tailwindcss/no-unknown-classes": "error",
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-duplicate-classes": "warn",
+    "tailwindcss/enforce-sort-order": "warn",
+    "tailwindcss/enforce-canonical": "warn"
+  },
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "src/main.css"
+    }
   }
 }

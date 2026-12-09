@@ -1,0 +1,176 @@
+﻿@theme {
+  --container-max-width: 0.9375;
+  --grid-gutter-x: 1.5rem;
+  --grid-gutter-y: 0rem;
+
+  --row-column-size-auto: auto;
+  --row-column-size-1: 100%;
+  --row-column-size-2: 50%;
+  --row-column-size-3: 33.3333333333%;
+  --row-column-size-4: 25%;
+  --row-column-size-5: 20%;
+  --row-column-size-6: 16.6666666667%;
+
+  --column-size-auto: auto;
+  --column-size-1: 8.3333333333%;
+  --column-size-2: 16.6666666667%;
+  --column-size-3: 25%;
+  --column-size-4: 33.3333333333%;
+  --column-size-5: 41.6666666667%;
+  --column-size-6: 50%;
+  --column-size-7: 58.3333333333%;
+  --column-size-8: 66.6666666667%;
+  --column-size-9: 75%;
+  --column-size-10: 83.3333333333%;
+  --column-size-11: 91.6666666667%;
+  --column-size-12: 100%;
+
+  --offset-size-1: 8.3333333333%;
+  --offset-size-2: 16.6666666667%;
+  --offset-size-3: 25%;
+  --offset-size-4: 33.3333333333%;
+  --offset-size-5: 41.6666666667%;
+  --offset-size-6: 50%;
+  --offset-size-7: 58.3333333333%;
+  --offset-size-8: 66.6666666667%;
+  --offset-size-9: 75%;
+  --offset-size-10: 83.3333333333%;
+  --offset-size-11: 91.6666666667%;
+
+  --gutter-size-0: 0;
+  --gutter-size-1: 0.25rem;
+  --gutter-size-2: 0.375rem;
+  --gutter-size-3: 0.5rem;
+  --gutter-size-4: 0.75rem;
+  --gutter-size-5: 1rem;
+  --gutter-size-6: 1.25rem;
+  --gutter-size-7: 1.5rem;
+  --gutter-size-8: 1.75rem;
+  --gutter-size-9: 2rem;
+  --gutter-size-10: 2.25rem;
+  --gutter-size-11: 2.5rem;
+  --gutter-size-12: 3rem;
+}
+
+@layer layout {
+  .container,
+  .container-fluid,
+  .xs\:container,
+  .sm\:container,
+  .md\:container,
+  .lg\:container,
+  .xl\:container,
+  .\32xl\:container,
+  .\33xl\:container {
+    --grid-gutter-x: 1.5rem;
+    --grid-gutter-y: 0rem;
+    inline-size: 100%;
+    padding-inline: calc(var(--grid-gutter-x) * 0.5);
+    margin-inline: auto;
+  }
+
+  @variant xs {
+    .xs\:container .container {
+      max-inline-size: calc(var(--breakpoint-xs) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+
+  @variant sm {
+    .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-sm) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+  @variant md {
+    .md\:container, .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-md) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+  @variant lg {
+    .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-lg) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+  @variant xl {
+    .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-xl) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+  @variant 2xl {
+    .\32xl\:container, .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-2xl) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+
+  @variant 3xl {
+    .\33xl\:container, .\32xl\:container, .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+      max-inline-size: calc(var(--breakpoint-3xl) * clamp(0.1, var(--container-max-width), 1));
+    }
+  }
+}
+
+@utility row {
+  @layer grid.l1.l2.l3 {
+    --grid-gutter-x: 1.5rem;
+    --grid-gutter-y: 0rem;
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(-0.5 * var(--grid-gutter-x));
+    margin-block-start: calc(-1 * var(--grid-gutter-y));
+
+    > * {
+      background-clip: inherit;
+      flex-shrink: 0;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      padding-inline: calc(var(--grid-gutter-x) * 0.5);
+      margin-block-start: var(--grid-gutter-y);
+    }
+  }
+}
+
+@utility column {
+  @layer grid.l1.l2 {
+    flex: 1 0 0;
+  }
+}
+
+@utility row-columns-* {
+  @layer grid.l1 {
+    > * {
+      flex: 0 0 auto;
+      inline-size: --value(--row-column-size-*);
+    }
+  }
+}
+
+@utility column-* {
+  @layer grid {
+    flex: 0 0 auto;
+    inline-size: --value(--column-size-*);
+  }
+}
+
+@utility offset-* {
+  @layer grid {
+    margin-inline-start: --value(--offset-size-*);
+  }
+}
+
+@utility g-* {
+  @layer grid {
+    --grid-gutter-x: --value(--gutter-size-*);
+    --grid-gutter-y: --value(--gutter-size-*);
+  }
+}
+
+@utility gx-* {
+  @layer grid {
+    --grid-gutter-x: --value(--gutter-size-*);
+  }
+}
+
+@utility gy-* {
+  @layer grid {
+    --grid-gutter-y: --value(--gutter-size-*);
+  }
+}

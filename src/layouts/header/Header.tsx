@@ -1,113 +1,68 @@
-﻿import { FaHome } from '@react-icons/fontawesome5';
-import { Link, NavLink, type NavLinkProps } from 'react-router';
+import { useEffect } from 'react';
+import { Link, NavLink as RouterLink } from 'react-router';
+import { FaHome } from '@react-icons/fontawesome5';
+import { themeChange } from 'theme-change';
 
-import './header.css';
+import {
+  Nav,
+  NavItem,
+  NavLink,
+  Navbar,
+  NavbarBrand,
+  NavbarCollapse,
+  NavbarToggle,
+} from '@/components';
 
-const DRAWER_ID = 'navBarDrawer';
-const DRAWER_LABEL_ID = 'navbarDrawerLabel';
+import { ThemeChanger } from './ThemeChanger.tsx';
 
 type HeaderProps = {
   title?: string;
 };
 
-type NavItemProps = NavLinkProps & { label: string };
-type NavBarProps = {
-  items: NavItemProps[];
-};
+type NavItemProps = { to: string; label: string };
+const navigationLinks: NavItemProps[] = [
+  {
+    to: '/contact',
+    label: 'Contact Us',
+  },
+  {
+    to: '/counter',
+    label: 'Counter',
+  },
+  {
+    to: '/notfound',
+    label: 'Not Found',
+  },
+  {
+    to: '/test',
+    label: 'Test Page',
+  },
+];
 
-const NavBrand = ({ title }: HeaderProps) => {
+export const Header = ({ title }: HeaderProps) => {
+  useEffect(() => {
+    themeChange(false);
+  }, []);
+
   return (
-    <Link to='/' className='navbarLink navbar-brand'>
-      <div className='navbarLogo'>
-        <FaHome className='navbarIcon' />
-      </div>
-      {title ? <span className='fw-bold'>{title}</span> : ''}
-    </Link>
+    <Navbar placement={'sticky-top'} fluid border expand={'lg'}>
+      <NavbarBrand as={Link} to='/' className='me-10 flex items-center'>
+        <FaHome className='me-3 block-8 inline-8' />
+        {title ? <span className='font-bold'>{title}</span> : ''}
+      </NavbarBrand>
+      <NavbarToggle />
+      <NavbarCollapse>
+        <Nav>
+          {navigationLinks.map(({ label, to }) => (
+            <NavItem key={label}>
+              <NavLink as={RouterLink} to={to}>
+                {label}
+              </NavLink>
+            </NavItem>
+          ))}
+        </Nav>
+        <ThemeChanger />
+      </NavbarCollapse>
+    </Navbar>
   );
 };
-
-const NavToggler = () => {
-  return (
-    <button
-      type='button'
-      className='btn-icon navbar-toggler'
-      data-bs-toggle='drawer'
-      data-bs-target={'#' + DRAWER_ID}
-      aria-controls={DRAWER_ID}
-      aria-expanded={false}
-      aria-label='Toggle navigation'
-    >
-      <span className='navbar-toggler-icon' aria-hidden={true}></span>
-    </button>
-  );
-};
-
-const NavBar = ({ items }: NavBarProps) => {
-  return (
-    <ul className='nav navbar-nav me-auto'>
-      {items.map((item, index) => (
-        <li className='nav-item' key={index}>
-          <NavLink className='nav-link' {...item}>
-            {item.label}
-          </NavLink>
-        </li>
-      ))}
-    </ul>
-  );
-};
-
-const Drawer = () => {
-  return (
-    <dialog
-      id={DRAWER_ID}
-      className='drawer drawer-end'
-      tabIndex={-1}
-      aria-labelledby={DRAWER_LABEL_ID}
-    >
-      <div className='drawer-header'>
-        <h5 id={DRAWER_LABEL_ID} className='drawer-title'>
-          Menu
-        </h5>
-        <button
-          type='button'
-          className='btn-close'
-          data-bs-dismiss='drawer'
-          aria-label='Close'
-        ></button>
-      </div>
-
-      <div className='drawer-body mb-2 lg:mb-0'>
-        <NavBar
-          items={[
-            {
-              to: '/contact',
-              label: 'Contact Us',
-            },
-            {
-              to: '/counter',
-              label: 'Counter',
-            },
-            {
-              to: '/notfound',
-              label: 'Not Found',
-            },
-          ]}
-        />
-      </div>
-    </dialog>
-  );
-};
-
-const Header = ({ title }: HeaderProps) => {
-  return (
-    <nav className='navbar lg:navbar-expand sticky-top bg-1'>
-      <div className='container-fluid'>
-        <NavBrand title={title} />
-        <NavToggler />
-        <Drawer />
-      </div>
-    </nav>
-  );
-};
-
-export default Header;

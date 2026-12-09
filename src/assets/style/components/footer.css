@@ -1,0 +1,213 @@
+@layer components {
+  .footer {
+    /* footer variables */
+    --footer-padding-x: 0;
+    --footer-padding-y: 1rem;
+    --footer-color: var(--color-fg-2);
+    --footer-color-bg: var(--color-bg-body);
+    --footer-color-hover: var(--color-fg-1);
+    --footer-color-disabled: var(--color-fg-3);
+    --footer-border-width: var(--border-width);
+    --footer-border-color: transparent;
+
+    /* footer section variables */
+    --footer-section-color: var(--footer-color);
+
+    /* footer divider variables */
+    --footer-divider-margin: 1.25rem;
+    --footer-divider-color: var(--color-border);
+
+    /* footer brand variables */
+    --footer-brand-padding-y: 0.375rem;
+    --footer-brand-margin-end: 1rem;
+    --footer-brand-font-size: var(--text-xl);
+    --footer-brand-font-weight: var(--font-weight-semibold);
+    --footer-brand-color: var(--color-body);
+    --footer-brand-image-height: 2rem;
+    --footer-brand-image-margin: 0.75rem;
+
+    /* footer link variables */
+    --footer-link-padding-x: 0.5rem;
+    --footer-link-padding-y: 0.375rem;
+    --footer-link-color: var(--footer-color);
+    --footer-link-color-hover: var(--footer-color-hover);
+    --footer-link-color-focus-ring: var(--footer-link-color);
+    --footer-link-color-disabled: var(--footer-color-disabled);
+    --footer-link-transition-property: color, background-color;
+    --footer-link-transition-duration: var(--default-transition-duration);
+    --footer-link-transition-timing-function: var(--ease-in-out);
+
+    /* footer copyright variables */
+    --footer-copyright-color: var(--footer-color);
+    --footer-copyright-font-size: var(--text-sm);
+    --footer-copyright-link-margin: 0.25rem;
+    --footer-copyright-link-color: var(--footer-color);
+    --footer-copyright-link-color-hover: var(--footer-color-hover);
+    --footer-copyright-link-color-focus-ring: var(--footer-copyright-color);
+    --footer-copyright-link-color-disabled: var(--footer-color-disabled);
+
+    /* footer icon variables */
+    --footer-icon-color: var(--color-fg-3);
+    --footer-icon-color-hover: var(--color-fg-2);
+    --footer-icon-size: 1.5rem;
+
+    /* footer title variables */
+    --footer-title-margin: 0.75rem;
+    --footer-title-font-size: var(--text-sm);
+    --footer-title-font-weight: var(--font-weight-semibold);
+    --footer-title-color: var(--color-fg-3);
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    container-type: inline-size;
+    padding-inline: var(--footer-padding-x);
+
+    color: var(--footer-color);
+    background-color: var(--footer-color-bg);
+
+    > div {
+      border-block-start: var(--footer-border-width) solid var(--footer-border-color);
+      padding-block: var(--footer-padding-y);
+    }
+  }
+
+  .footer-section {
+    inline-size: 100%;
+    color: var(--footer-section-color);
+  }
+
+  .footer-divider {
+    margin-block: var(--footer-divider-margin);
+    border-color: var(--footer-divider-color);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    padding-block: var(--footer-brand-padding-y);
+    margin-inline-end: var(--footer-brand-margin-end);
+    font-size: var(--footer-brand-font-size);
+    font-weight: var(--footer-brand-font-weight);
+    color: var(--footer-brand-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    > img {
+      block-size: var(--footer-brand-image-height);
+
+      &:not(:last-child) {
+        margin-inline-end: var(--footer-brand-image-margin);
+      }
+    }
+  }
+
+  .footer-link-group {
+    --hstack-gap-size: 0.5rem;
+    --vstack-gap-size: 0;
+
+    display: flex;
+    margin-block-end: 0;
+    padding-inline-start: 1.5rem;
+  }
+
+  .footer-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding-inline: var(--footer-link-padding-x);
+    padding-block: var(--footer-link-padding-y);
+    color: var(--footer-link-color);
+    text-decoration: none;
+    white-space: nowrap;
+    background: none;
+
+    &:hover {
+      color: var(--footer-link-color-hover);
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      --focus-ring-offset: 0.003125rem;
+      --focus-ring-width: 2px;
+      --focus-ring-color: var(--footer-link-color-focus-ring);
+      color: var(--footer-link-color-hover);
+      @apply focus-ring;
+    }
+    &:disabled,
+    &.disabled {
+      color: var(--footer-link-color-disabled);
+      pointer-events: none;
+      cursor: default;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-link {
+      transition-timing-function: var(--footer-link-transition-timing-function);
+      transition-duration: var(--footer-link-transition-duration);
+      transition-property: var(--footer-link-transition-property);
+    }
+  }
+
+  .footer-copyright {
+    color: var(--footer-copyright-color);
+    font-size: var(--footer-copyright-font-size);
+    text-align: center;
+  }
+
+  .footer-copyright-link {
+    margin-inline-start: var(--footer-copyright-link-margin);
+    color: var(--footer-copyright-link-color);
+    text-decoration: none;
+    white-space: nowrap;
+    background: none;
+
+    &:hover {
+      color: var(--footer-copyright-link-color-hover);
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      --focus-ring-offset: 0.003125rem;
+      --focus-ring-width: 2px;
+      --focus-ring-color: var(--footer-copyright-link-color-focus-ring);
+      @apply focus-ring;
+      color: var(--footer-copyright-link-color-hover);
+    }
+    &:disabled,
+    &.disabled {
+      color: var(--footer-copyright-link-color-disabled);
+      pointer-events: none;
+      cursor: default;
+    }
+
+    > span {
+      margin-inline-start: var(--footer-copyright-link-margin);
+    }
+  }
+
+  .footer-icon {
+    color: var(--footer-icon-color);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--footer-icon-color-hover)
+    }
+
+    > svg {
+      block-size: var(--footer-icon-size);
+      inline-size: var(--footer-icon-size);
+    }
+  }
+
+  .footer-title {
+    margin-block-end: var(--footer-title-margin);
+    font-size: var(--footer-title-font-size);
+    font-weight: var(--footer-title-font-weight);
+    text-transform: uppercase;
+    color: var(--footer-title-color);
+  }
+}

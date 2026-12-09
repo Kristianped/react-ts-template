@@ -1,5 +1,2 @@
 allowBuilds:
   '@parcel/watcher': true
-
-publicHoistPattern:
-  - rolldown

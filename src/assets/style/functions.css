@@ -1,0 +1,14 @@
+@function --transparent(--color <color>, --alpha <percentage>) returns <color> {
+  --value: oklch(from var(--color) l c h);
+  result: color-mix(in oklch, var(--value) var(--alpha), transparent);
+}
+
+@function --tint(--color <color>, --percentage <percentage>) returns <color> {
+  --value: oklch(from var(--color) l c h);
+  result: color-mix(in oklch, var(--color-white) var(--percentage), var(--value));
+}
+
+@function --shade(--color <color>, --percentage <percentage>) returns <color> {
+  --value: oklch(from var(--color) l c h);
+  result: color-mix(in oklch, var(--color-black) var(--percentage), var(--value));
+}

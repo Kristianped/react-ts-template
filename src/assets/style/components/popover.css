@@ -1,0 +1,169 @@
+.popover-btn {
+  --popover-btn-anchor-name: id;
+  --popover-btn-delay-start: 0s;
+  --popover-btn-delay-end: 0s;
+  anchor-name: var(--popover-btn-anchor-name);
+  interest-delay: var(--popover-btn-delay-start) var(--popover-btn-delay-end);
+}
+
+.popover {
+  /* popover variables */
+  --popover-font-size: var(--text-sm);
+  --popover-position-vertical: block-end;
+  --popover-position-horizontal: span-all;
+  --popover-blur: 0;
+  --popover-color-bg: var(--color-bg-body);
+  --popover-border-width: var(--border-width);
+  --popover-border-style: solid;
+  --popover-border-color: var(--color-border-translucent);
+  --popover-border-radius: var(--radius-xl);
+  --popover-box-shadow: var(--shadow-md);
+
+  /* popover header variables */
+  --popover-header-padding-x: 1rem;
+  --popover-header-padding-y: 0.5rem;
+  --popover-header-font-size: var(--text-sm);
+  --popover-header-color: inherit;
+  --popover-header-color-bg: var(--color-bg-3);
+  --popover-header-border-radius: calc(var(--radius-xl) - var(--border-width));
+
+  /* popover body variables */
+  --popover-body-padding-x: 1rem;
+  --popover-body-padding-y: 0.5rem;
+  --popover-body-color: var(--color-body);
+
+  /* popover menu variables */
+  --popover-item-gap: 0.75rem;
+  --popover-item-padding-x: 0.5rem;
+  --popover-item-padding-y: 0.375rem;
+  --popover-item-hover-color-bg: var(--color-bg-3);
+  --popover-item-hover-box-shadow: var(--shadow-sm);
+  --popover-item-transition-property: color, background-color, box-shadow;
+
+  /* popover transition variables */
+  --popover-transition-behavior: allow-discrete;
+  --popover-transition-property: opacity, scale, display, overlay;
+  --popover-transition-duration: var(--default-transition-duration);
+  --popover-transition-timing-function: var(--ease-in-out);
+
+  /* reset margin, padding, border and inset */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inset: 0;
+
+  display: block;
+  position: absolute;
+  position-area: var(--popover-position-vertical) var(--popover-position-horizontal);
+  font-family: var(--default-font-family);
+  font-style: normal;
+  font-weight: var(--font-weight-normal);
+  font-size: var(--popover-font-size);
+  line-height: var(--text-base--line-height);
+  text-align: start;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  word-break: normal;
+  white-space: normal;
+  word-spacing: normal;
+  line-break: auto;
+  word-wrap: break-word;
+  background-color: var(--popover-color-bg);
+  background-clip: padding-box;
+  inline-size: fit-content;
+  overflow: clip;
+  border: var(--popover-border-width) var(--popover-border-style) var(--popover-border-color);
+  border-radius: var(--popover-border-radius);
+  box-shadow: var(--popover-box-shadow);
+
+  &::backdrop {
+    backdrop-filter: blur(var(--popover-blur));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popover {
+    transition-behavior: var(--popover-transition-behavior);
+    transition-property: var(--popover-transition-property);
+    transition-duration: var(--popover-transition-duration);
+    transition-timing-function: var(--popover-transition-timing-function);
+    opacity: 0;
+    scale: 0.5;
+
+    &:popover-open {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @starting-style {
+    .popover {
+      &:popover-open {
+        opacity: 0;
+        scale: 0.5;
+      }
+    }
+  }
+}
+
+.popover-header {
+  padding-inline: var(--popover-header-padding-x);
+  padding-block: var(--popover-header-padding-y);
+  margin-block-end: 0;
+  font-size: var(--popover-header-font-size);
+  color: var(--popover-header-color);
+  background-color: var(--popover-header-color-bg);
+  border-block-end: var(--popover-border-width) var(--popover-border-style)
+    var(--popover-border-color);
+  border-start-start-radius: var(--popover-header-border-radius);
+  border-start-end-radius: var(--popover-header-border-radius);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.popover-body,
+.popover-menu {
+  padding-inline: var(--popover-body-padding-x);
+  padding-block: var(--popover-body-padding-y);
+  color: var(--popover-body-color);
+}
+
+.popover-menu {
+  --popover-body-padding-x: 0.5rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  overflow: auto;
+}
+
+.popover-item {
+  display: flex;
+
+  > .details {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(auto, max-content) auto max-content;
+    user-select: none;
+    align-items: center;
+    gap: var(--popover-item-gap);
+    padding-inline: var(--popover-item-padding-x);
+    padding-block: var(--popover-item-padding-y);
+
+    &:hover, &:focus {
+      background-color: var(--popover-item-hover-color-bg);
+      box-shadow: var(--popover-item-hover-box-shadow);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popover-item > .details {
+    transition-behavior: var(--popover-transition-behavior);
+    transition-property: var(--popover-item-transition-property);
+    transition-duration: var(--popover-transition-duration);
+    transition-timing-function: var(--popover-transition-timing-function);
+  }
+}

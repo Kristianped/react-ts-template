@@ -6,16 +6,16 @@
   BsTelephoneFill,
 } from '@react-icons/bootstrap-icons';
 
-const Contact = () => {
+export const Contact = () => {
   return (
-    <div className='container py-6'>
-      <h1 className='fg-success text-center mb-5'>
-        <BsTelephoneFill className='me-4' />
+    <div className='py-6 md:container'>
+      <h1 className='mb-5 text-center text-success'>
+        <BsTelephoneFill className='me-4 inline' />
         Contact
       </h1>
-      <div className='border rounded shadow p-6'>
+      <div className='rounded-xl border border-base-content/30 p-6 pt-4'>
         <p>Get in touch with us!</p>
-        <div className='card mt-6'>
+        <div className='card mt-6 rounded-xl border border-base-content/30'>
           <div className='card-body'>
             <h3 className='card-title'>
               <BsInfoCircle className='me-4' />
@@ -39,5 +39,3 @@ const Contact = () => {
     </div>
   );
 };
-
-export default Contact;

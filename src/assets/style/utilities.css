@@ -1,0 +1,78 @@
+﻿@theme {
+  --z-fixed: 1020;
+  --z-sticky: 1010;
+}
+
+@custom-variant xs {
+  @media (width >= 20rem){
+    @slot;
+  }
+}
+
+@custom-variant 3xl {
+  @media (width >= 120rem){
+    @slot;
+  }
+}
+
+@utility btn {
+  text-decoration: none;
+}
+
+@utility btn-icon {
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+@utility card-body {
+  > * {
+    margin-block: 0;
+  }
+}
+
+@utility fixed-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-fixed);
+}
+
+@utility fixed-bottom {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-fixed);
+}
+
+@utility sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+@utility sticky-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+}
+
+@utility hstack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--hstack-gap-size, 0);
+}
+
+@utility vstack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--vstack-gap-size, 0);
+}
+
+@utility focus-ring {
+  outline: var(--focus-ring-color) var(--focus-ring-style) var(--focus-ring-width);
+  outline-offset: var(--focus-ring-offset);
+}

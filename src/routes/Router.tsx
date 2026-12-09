@@ -1,10 +1,7 @@
 ﻿import { createBrowserRouter } from 'react-router';
 
-import MainLayout from '@/layouts/mainLayout/MainLayout';
-import Contact from '@/pages/Contact';
-import Counter from '@/pages/counter/Counter';
-import Home from '@/pages/Home';
-import NotFound from '@/pages/notFound/NotFound';
+import { MainLayout } from '@/layouts';
+import { Contact, Counter, Home, NotFound, TestPage } from '@/pages';
 
 type RouterProps = {
   header?: string;
@@ -30,6 +27,10 @@ const createRouter = ({ header, footer }: RouterProps) => {
         {
           path: 'counter',
           Component: Counter,
+        },
+        {
+          path: 'test',
+          Component: TestPage
         },
         {
           path: '*',
