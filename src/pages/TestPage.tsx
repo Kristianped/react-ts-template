@@ -43,7 +43,7 @@ export const TestPage = () => {
       </Container>
       <br/>
 
-      <Nav alignment='start'>
+      <Nav variant='tabs' justify='center'>
         <NavItem>
           <NavLink active aria-current='page' href='#'>Active</NavLink>
         </NavItem>
