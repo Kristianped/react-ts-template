@@ -1,8 +1,7 @@
-import type { ComponentProps, CSSProperties } from 'react';
-import { deepmerge } from 'deepmerge-ts';
+import type { ComponentProps } from 'react';
 
 import type { ThemedComponentProps } from '@/types';
-import { classNames, resolveDataTheme, resolveProps, useResolveTheme } from '@/utils';
+import { classNames, resolveDataTheme, resolveProps, resolveStyle, useResolveTheme } from '@/utils';
 
 import { usePopoverContext } from './PopoverContext.tsx';
 import { popoverTheme } from './theme.ts';
@@ -20,12 +19,11 @@ type PopoverBtnProps = ComponentProps<'button'> & {
   interestfor?: string;
 };
 const PopoverBtn = ({ anchorName, delayStart, delayEnd, children, style, ...rest }: PopoverBtnProps) => {
-  const elementStyle = {
+  const css = resolveStyle(style, {
     '--popover-btn-anchor-name': anchorName,
     '--popover-btn-delay-start': delayStart,
     '--popover-btn-delay-end': delayEnd,
-  } as CSSProperties;
-  const css = deepmerge(elementStyle, style);
+  });
 
   return (
     <button style={css} {...rest}>

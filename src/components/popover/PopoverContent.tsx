@@ -1,13 +1,10 @@
-import type { CSSProperties } from 'react';
-import { deepmerge } from 'deepmerge-ts';
-
 import type { Breakpoint, ThemedComponentProps, NumberRange } from '@/types';
 import {
   classNames,
   isBreakpoint,
   isNumber,
   resolveDataTheme,
-  resolveProps,
+  resolveProps, resolveStyle,
   useResolveTheme,
 } from '@/utils';
 
@@ -88,14 +85,12 @@ export const PopoverContent = (props: Props) => {
   const theme = useResolveTheme(popoverTheme.content, rootTheme?.content, props.theme);
   const dataTheme = resolveDataTheme(rootDt, props.dataTheme);
   const classes = classNames(theme, className);
-
-  const elementStyle = {
+  const css = resolveStyle(style, {
     '--popover-position-vertical': verticalPosition,
     '--popover-position-horizontal': horizontalPosition,
     '--popover-blur': resolveBlur(blur),
     positionAnchor: anchorName,
-  } as CSSProperties;
-  const css = deepmerge(elementStyle, style);
+  });
 
   return (
     <div

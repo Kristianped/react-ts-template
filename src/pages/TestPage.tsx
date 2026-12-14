@@ -83,7 +83,7 @@ export const TestPage = () => {
 
       <div className='container-fluid mbs-4'>
         <div className='flex justify-center'>
-          <a href='#'>A link example</a>
+          <a href='http://localhost:5173/test'>A link example</a>
         </div>
         <div className='mbs-3 text-center'>
           <p className='text-body'>This is fg-body</p>

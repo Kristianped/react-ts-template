@@ -1,5 +1,4 @@
 export { Popover } from './Popover.tsx';
-export { PopoverContext, usePopoverContext } from './PopoverContext.tsx';
 export { PopoverBody } from './PopoverBody.tsx';
 export { PopoverButton } from './PopoverButton.tsx';
 export { PopoverContent } from './PopoverContent.tsx';

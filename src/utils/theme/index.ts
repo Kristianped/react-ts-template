@@ -6,3 +6,4 @@ export * from './color.ts';
 export * from './borderColor.ts';
 export * from './foregroundColor.ts';
 export { justifyContent } from './justifyContent.ts';
+export { resolveStyle } from './resolveStyle.ts';

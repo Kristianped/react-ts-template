@@ -1,6 +1,4 @@
-﻿import type { JustifyContent, JustifyContentType } from '@/types';
-
-export type NavTheme = {
+﻿export type NavTheme = {
   root: NavRootTheme;
   item: NavItemTheme;
   link: NavLinkTheme;
