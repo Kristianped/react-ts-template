@@ -7,9 +7,9 @@ export const footerTheme: FooterTheme = {
       base: '',
       fluid: {
         on: 'container-fluid',
-        off: 'container'
-      }
-    }
+        off: 'container',
+      },
+    },
   },
   brand: {
     base: 'footer-brand',
@@ -17,21 +17,21 @@ export const footerTheme: FooterTheme = {
   copyright: {
     base: 'footer-copyright',
     link: 'footer-copyright-link',
-    text: ''
+    text: '',
   },
   divider: {
     base: 'footer-divider',
   },
   icon: {
     base: 'footer-icon',
-    icon: ''
+    icon: '',
   },
   linkGroup: {
     base: 'footer-link-group',
     link: {
       base: 'flex',
-      href: 'footer-link'
-    }
+      href: 'footer-link',
+    },
   },
   section: {
     base: 'footer-section',
@@ -39,11 +39,11 @@ export const footerTheme: FooterTheme = {
       base: 'py-3',
       row: {
         on: 'row',
-        off: ''
-      }
-    }
+        off: '',
+      },
+    },
   },
   title: {
-    base: 'footer-title'
-  }
+    base: 'footer-title',
+  },
 };

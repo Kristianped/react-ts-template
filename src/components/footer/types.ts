@@ -16,7 +16,7 @@ export type FooterRootTheme = {
   inner: {
     base: string;
     fluid: StyleState;
-  }
+  };
 };
 
 export type FooterBrandTheme = {
@@ -53,7 +53,7 @@ export type FooterSectionTheme = {
   inner: {
     base: string;
     row: StyleState;
-  }
+  };
 };
 
 export type FooterTitleTheme = {

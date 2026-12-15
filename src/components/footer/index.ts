@@ -6,5 +6,3 @@ export { FooterIcon } from './FooterIcon.tsx';
 export { FooterLinkGroup, FooterLink } from './link';
 export { FooterSection } from './FooterSection.tsx';
 export { FooterTitle } from './FooterTitle.tsx';
-
-

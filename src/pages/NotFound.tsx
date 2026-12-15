@@ -1,5 +1,5 @@
-﻿import { NavLink } from 'react-router';
-import { BsEnvelope, BsHouse } from '@react-icons/bootstrap-icons';
+﻿import { BsEnvelope, BsHouse } from '@react-icons/bootstrap-icons';
+import { NavLink } from 'react-router';
 
 export const NotFound = () => {
   return (

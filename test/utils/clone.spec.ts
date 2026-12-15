@@ -1,4 +1,5 @@
 import { expect, assert, test } from 'vitest';
+
 import { clone } from '@/utils';
 
 test('clone returns primitive values unchanged', () => {
@@ -29,9 +30,9 @@ test('clone creates a deep copy of arrays', () => {
   // @ts-ignore
   output[2].push('changed');
 
-  expect(input[1]).toEqual({count: 2});
+  expect(input[1]).toEqual({ count: 2 });
   expect(input[2]).toEqual(['nested']);
-  expect(output[1]).toEqual({count: 3});
+  expect(output[1]).toEqual({ count: 3 });
   expect(output[2]).toEqual(['nested', 'changed']);
 });
 
@@ -39,7 +40,7 @@ test('clone creates a deep copy of nested objects', () => {
   const input = {
     id: 1,
     meta: { enabled: true, tags: ['one', 'two'] },
-    nested: [{ value: 3 }]
+    nested: [{ value: 3 }],
   };
   const output = clone(input);
 
@@ -76,7 +77,7 @@ test('clone handles objects that define a __proto__ property as data', () => {
     value: { polluted: true },
     enumerable: true,
     configurable: true,
-    writable: true
+    writable: true,
   });
 
   const output = clone(input);
@@ -86,4 +87,3 @@ test('clone handles objects that define a __proto__ property as data', () => {
   expect(output.__proto__).toEqual({ polluted: true });
   expect(Object.getPrototypeOf(output)).toBe(Object.prototype);
 });
-

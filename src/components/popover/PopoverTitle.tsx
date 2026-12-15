@@ -1,7 +1,8 @@
 import type { ThemeProps } from '@/types';
 import {
   classNames,
-  Polymorphic, resolveDataTheme,
+  Polymorphic,
+  resolveDataTheme,
   resolveProps,
   usePolymorphic,
   useResolveTheme,
@@ -13,9 +14,9 @@ import type { PopoverTitleTheme } from './types.ts';
 
 type Props = ThemeProps<PopoverTitleTheme>;
 
-export const PopoverTitle = Polymorphic<Props, 'h3'>(props => {
+export const PopoverTitle = Polymorphic<Props, 'h3'>((props) => {
   const { theme: rootTheme, dataTheme: rootDt } = usePopoverContext();
-  const {ref, as, className, children, ...restProps} = resolveProps(props);
+  const { ref, as, className, children, ...restProps } = resolveProps(props);
   const { Component, rest } = usePolymorphic(as, restProps, 'h3');
 
   const theme = useResolveTheme(popoverTheme.title, rootTheme?.title, props.theme);

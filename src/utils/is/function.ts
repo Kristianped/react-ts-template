@@ -8,6 +8,7 @@ export const isAsyncFunction = <T = unknown>(
 
 export const isGeneratorFunction = (value: unknown) => typeOf(value) === 'generatorfunction';
 
-export const isAsyncGeneratorFunction = (value: unknown): value is (...arguments_: any[]) => Promise<unknown> => typeOf(value) === 'asyncgeneratorfunction';
-
-
+export const isAsyncGeneratorFunction = (
+  value: unknown
+): value is (...arguments_: any[]) => Promise<unknown> =>
+  typeOf(value) === 'asyncgeneratorfunction';

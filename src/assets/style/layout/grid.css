@@ -76,33 +76,60 @@
   }
 
   @variant sm {
-    .sm\:container, .xs\:container, .container {
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-sm) * clamp(0.1, var(--container-max-width), 1));
     }
   }
   @variant md {
-    .md\:container, .sm\:container, .xs\:container, .container {
+    .md\:container,
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-md) * clamp(0.1, var(--container-max-width), 1));
     }
   }
   @variant lg {
-    .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+    .lg\:container,
+    .md\:container,
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-lg) * clamp(0.1, var(--container-max-width), 1));
     }
   }
   @variant xl {
-    .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+    .xl\:container,
+    .lg\:container,
+    .md\:container,
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-xl) * clamp(0.1, var(--container-max-width), 1));
     }
   }
   @variant 2xl {
-    .\32xl\:container, .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+    .\32xl\:container,
+    .xl\:container,
+    .lg\:container,
+    .md\:container,
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-2xl) * clamp(0.1, var(--container-max-width), 1));
     }
   }
 
   @variant 3xl {
-    .\33xl\:container, .\32xl\:container, .xl\:container, .lg\:container, .md\:container, .sm\:container, .xs\:container, .container {
+    .\33xl\:container,
+    .\32xl\:container,
+    .xl\:container,
+    .lg\:container,
+    .md\:container,
+    .sm\:container,
+    .xs\:container,
+    .container {
       max-inline-size: calc(var(--breakpoint-3xl) * clamp(0.1, var(--container-max-width), 1));
     }
   }

@@ -5,7 +5,7 @@ export type NavbarTheme = {
   brand: NavbarBrandTheme;
   collapse: NavbarCollapseTheme;
   toggle: NavbarToggleTheme;
-}
+};
 
 export type NavbarPlacement = {
   'sticky-top': string;
@@ -38,6 +38,6 @@ export type NavbarToggleTheme = {
   base: string;
   icon: string;
   title: string;
-}
+};
 
 export type Expand = boolean | Breakpoint;

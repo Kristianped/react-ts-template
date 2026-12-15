@@ -17,7 +17,17 @@ type ContextProps = {
 type Props = ThemedComponentProps<PopoverTheme, 'div', ContextProps>;
 
 export const Popover = (props: Props) => {
-  const { ref, popoverId, anchorName, type='click', delayStart = '0s', delayEnd = '0s', className, children, ...rest } = resolveProps(props);
+  const {
+    ref,
+    popoverId,
+    anchorName,
+    type = 'click',
+    delayStart = '0s',
+    delayEnd = '0s',
+    className,
+    children,
+    ...rest
+  } = resolveProps(props);
   const uniqueId = useId();
 
   const handlePopoverId = (defaultId: string) => {
@@ -35,7 +45,15 @@ export const Popover = (props: Props) => {
 
   return (
     <PopoverContext.Provider
-      value={{ theme: props.theme, dataTheme, popoverId: id, anchorName: fullAnchorName, type, delayStart, delayEnd }}
+      value={{
+        theme: props.theme,
+        dataTheme,
+        popoverId: id,
+        anchorName: fullAnchorName,
+        type,
+        delayStart,
+        delayEnd,
+      }}
     >
       <div ref={ref} data-theme={dataTheme} className={classes} {...rest}>
         {children}

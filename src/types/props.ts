@@ -38,13 +38,12 @@ export type WithoutThemeProps<T> = Omit<T, PropsToOmit<ThemeProps<T>> | Breakpoi
  *   NumberArray<10> -> [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
  * </code></pre>
  */
-export type NumberArray<N extends number, Result extends number[] = []> =
-  Result['length'] extends N
-    /**
+export type NumberArray<N extends number, Result extends number[] = []> = Result['length'] extends N
+  ? /**
      * If length of Result is equal to N, stop recursion and return result
      */
-  ? Result
-    /**
+    Result
+  : /**
      * Otherwise, call Enumerate recursively with same N,
      * but with extended Result - add Result.length to current Result.
      *
@@ -59,7 +58,7 @@ export type NumberArray<N extends number, Result extends number[] = []> =
      *
      * Enumerate is called until Result will meet the length requirement
      */
-  : NumberArray<N, [...Result, Result['length']]>;
+    NumberArray<N, [...Result, Result['length']]>;
 
 /**
  * Create a union of numbers, starting from 0 and up to the provided max.
@@ -71,10 +70,9 @@ export type NumberArray<N extends number, Result extends number[] = []> =
  *   NumberArray<10> -> 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
  * </code></pre>
  */
-export type NumberUnion<N extends number, Result extends number[] = []> =
-    Result['length'] extends N
-    ? Result[number]
-    : NumberUnion<N, [...Result, Result['length']]>;
+export type NumberUnion<N extends number, Result extends number[] = []> = Result['length'] extends N
+  ? Result[number]
+  : NumberUnion<N, [...Result, Result['length']]>;
 
 /**
  * Create a range of numbers
@@ -92,7 +90,10 @@ export type NumberUnion<N extends number, Result extends number[] = []> =
  * type ColumnSize = NumberRange<2, 13>
  * </code></pre>
  */
-export type NumberRange<Min extends number, Max extends number> = Exclude<NumberUnion<Max>, NumberUnion<Min>>;
+export type NumberRange<Min extends number, Max extends number> = Exclude<
+  NumberUnion<Max>,
+  NumberUnion<Min>
+>;
 
 /**
  * Same as {@link NumberRange}, but returns the range as strings instead.

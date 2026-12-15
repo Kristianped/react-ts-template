@@ -23,7 +23,7 @@ export const directories: Directories = {
   style: path.resolve(rootDir, 'src/assets/style'),
   dist: path.resolve(rootDir, 'dist'),
   test: rootDir,
-  coverage: path.resolve(rootDir, '.coverage')
+  coverage: path.resolve(rootDir, '.coverage'),
 };
 
 const imageChecker = (name: string): boolean => {

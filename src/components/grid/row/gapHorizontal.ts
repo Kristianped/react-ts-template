@@ -1,4 +1,5 @@
 import type { Breakpoint } from '@/types';
+
 import type { HorizontalGapTheme, HorizontalGapBreakpoints, Gap } from './types.ts';
 
 const horizontalGapTheme: HorizontalGapTheme = {
@@ -121,8 +122,9 @@ const horizontalGapBreakpoints: HorizontalGapBreakpoints = {
     '10': '3xl:gx-10',
     '11': '3xl:gx-11',
     '12': '3xl:gx-12',
-  }
+  },
 };
 
 export const horizontalGapClass = (gap: Gap) => horizontalGapTheme[gap];
-export const breakpointHorizontalGap = (breakpoint: Breakpoint, gap: Gap) => horizontalGapBreakpoints[breakpoint][gap];
+export const breakpointHorizontalGap = (breakpoint: Breakpoint, gap: Gap) =>
+  horizontalGapBreakpoints[breakpoint][gap];

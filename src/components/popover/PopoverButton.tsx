@@ -18,7 +18,14 @@ type PopoverBtnProps = ComponentProps<'button'> & {
   delayEnd: string;
   interestfor?: string;
 };
-const PopoverBtn = ({ anchorName, delayStart, delayEnd, children, style, ...rest }: PopoverBtnProps) => {
+const PopoverBtn = ({
+  anchorName,
+  delayStart,
+  delayEnd,
+  children,
+  style,
+  ...rest
+}: PopoverBtnProps) => {
   const css = resolveStyle(style, {
     '--popover-btn-anchor-name': anchorName,
     '--popover-btn-delay-start': delayStart,

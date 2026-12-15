@@ -1,4 +1,5 @@
 import type { Breakpoint } from '@/types';
+
 import type { VerticalGapTheme, VerticalGapBreakpoints, Gap } from './types.ts';
 
 const verticalGapTheme: VerticalGapTheme = {
@@ -121,8 +122,9 @@ const verticalGapBreakpoints: VerticalGapBreakpoints = {
     '10': '3xl:gy-10',
     '11': '3xl:gy-11',
     '12': '3xl:gy-12',
-  }
+  },
 };
 
 export const verticalGapClass = (gap: Gap) => verticalGapTheme[gap];
-export const breakpointVerticalGap = (breakpoint: Breakpoint, gap: Gap) => verticalGapBreakpoints[breakpoint][gap];
+export const breakpointVerticalGap = (breakpoint: Breakpoint, gap: Gap) =>
+  verticalGapBreakpoints[breakpoint][gap];

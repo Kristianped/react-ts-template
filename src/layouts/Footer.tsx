@@ -119,8 +119,6 @@ export const Footer = ({ text }: Props) => {
               Designed and built by Kristian with the help of Tailwind and DaisyUI
             </p>
           </div>
-
-
         </Column>
         <LinkGroup title={company.title} links={company.links} />
         <LinkGroup title={legal.title} links={legal.links} />

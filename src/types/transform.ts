@@ -61,7 +61,11 @@ export type TransformValue<
  *
  * </code></pre>
  */
-export type TransformArray<T extends Key[] | readonly Key[], PRE extends string, DIVIDER extends string = '-'> = {
+export type TransformArray<
+  T extends Key[] | readonly Key[],
+  PRE extends string,
+  DIVIDER extends string = '-',
+> = {
   [K in T[number]]: TransformValue<K, PRE, DIVIDER>;
 };
 
@@ -78,7 +82,11 @@ export type TransformArray<T extends Key[] | readonly Key[], PRE extends string,
  *   TransformRecord<record, 'foo', '+'>;  // { none: ''; foo: 'foo+bar'; bar: 'foo+foo'; }
  * </code></pre>
  */
-export type TransformRecord<T extends Record<Key, string>, PRE extends string, DIVIDER extends string = '-'> = {
+export type TransformRecord<
+  T extends Record<Key, string>,
+  PRE extends string,
+  DIVIDER extends string = '-',
+> = {
   [K in keyof T]: TransformValue<T[K], PRE, DIVIDER>;
 };
 
@@ -96,8 +104,11 @@ export type TransformRecord<T extends Record<Key, string>, PRE extends string, D
  *   TransformBreakpointValue<'3xl', 'foo-bar'>;      // '3xl:foo-bar'
  * </code></pre>
  */
-export type TransformBreakpointValue<B extends Breakpoint, K extends Key> =
-  TransformValue<K, B, ':'>;
+export type TransformBreakpointValue<B extends Breakpoint, K extends Key> = TransformValue<
+  K,
+  B,
+  ':'
+>;
 
 /**
  * Transform an array of keys to an object where the object's keys will be the values in the
@@ -212,4 +223,4 @@ export type TransformRecordWithBreakpoints<T extends Record<Key, string>> = {
  */
 export type TransformKeyWithBreakpoints<T extends Key> = {
   [B in Breakpoint]: TransformBreakpointValue<B, T>;
-}
+};

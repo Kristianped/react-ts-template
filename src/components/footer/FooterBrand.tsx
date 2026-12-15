@@ -1,7 +1,8 @@
 import type { ForegroundColor, ThemeProps } from '@/types';
 import {
   classNames,
-  Polymorphic, resolveColorVariables,
+  Polymorphic,
+  resolveColorVariables,
   resolveDataTheme,
   resolveProps,
   usePolymorphic,
@@ -30,7 +31,7 @@ export const FooterBrand = Polymorphic<Props, 'a'>((props) => {
   const theme = useResolveTheme(footerTheme.brand, rootTheme?.brand, props.theme);
   const dataTheme = resolveDataTheme(rootDt, props.dataTheme);
   const classes = classNames(theme.base, className);
-  const css = resolveColorVariables(style, {name: '--footer-brand-color', color})
+  const css = resolveColorVariables(style, { name: '--footer-brand-color', color });
 
   return (
     <Component ref={ref} data-theme={dataTheme} className={classes} style={css} {...rest}>

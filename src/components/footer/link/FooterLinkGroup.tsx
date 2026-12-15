@@ -4,11 +4,10 @@ import { classNames, resolveDataTheme, resolveProps, useResolveTheme } from '@/u
 import { useFooterContext } from '../FooterContext.tsx';
 import { footerTheme } from '../theme.ts';
 import type { FooterLinkGroupTheme } from '../types.ts';
-
 import { FooterLinkContext } from './FooterLinkContext.tsx';
 
 type Props = ThemedComponentProps<FooterLinkGroupTheme, 'ul'> & {
-  direction?: 'horizontal' | 'vertical'
+  direction?: 'horizontal' | 'vertical';
 };
 
 export const FooterLinkGroup = (props: Props) => {
@@ -19,10 +18,15 @@ export const FooterLinkGroup = (props: Props) => {
   const dataTheme = resolveDataTheme(rootDt, props.dataTheme);
 
   const isHorizontal = direction === 'horizontal';
-  const classes = classNames(theme.base, className, { hstack: isHorizontal }, { vstack: !isHorizontal });
+  const classes = classNames(
+    theme.base,
+    className,
+    { hstack: isHorizontal },
+    { vstack: !isHorizontal }
+  );
 
   return (
-    <FooterLinkContext.Provider value={{theme: props.theme, dataTheme}}>
+    <FooterLinkContext.Provider value={{ theme: props.theme, dataTheme }}>
       <ul ref={ref} data-theme={dataTheme} className={classes} {...rest}>
         {children}
       </ul>

@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 
 import type { BackgroundColor, BorderColor, ForegroundColor, XOR } from '@/types';
+
+import { hasKey, isUndefined, isBlankString } from '../is';
 import { backgroundColorVariable } from './backgroundColor.ts';
 import { borderColorVariable } from './borderColor.ts';
 import { foregroundColorVariable } from './foregroundColor.ts';
 import { resolveStyle } from './resolveStyle.ts';
-import { hasKey, isUndefined, isBlankString } from '../is';
 
 type ForegroundInput = {
   color?: ForegroundColor;
@@ -17,7 +18,7 @@ type BorderInput = {
   border?: BorderColor;
 };
 type Input = XOR<XOR<ForegroundInput, BackgroundInput>, BorderInput>;
-type ColorInput = { name: string; } & Input;
+type ColorInput = { name: string } & Input;
 
 const isForeground = (value: unknown): value is ForegroundInput => hasKey(value, 'color');
 const isBackground = (value: unknown): value is BackgroundInput => hasKey(value, 'bg');

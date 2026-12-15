@@ -19,7 +19,7 @@ export const navbarTheme: NavbarTheme = {
   collapse: {
     base: 'navbar-collapse collapsed',
     collapsed: 'show',
-    collapsing: 'collapsing'
+    collapsing: 'collapsing',
   },
   toggle: {
     base: 'navbar-toggler btn btn-icon',

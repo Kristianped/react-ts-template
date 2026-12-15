@@ -8,7 +8,12 @@ import type { NavbarCollapseTheme } from './types.ts';
 type Props = ThemedComponentProps<NavbarCollapseTheme, 'div'>;
 
 export const NavbarCollapse = (props: Props) => {
-  const { theme: rootTheme, dataTheme: rootDataTheme, isMenuOpen, isCollapsing } = useNavbarContext();
+  const {
+    theme: rootTheme,
+    dataTheme: rootDataTheme,
+    isMenuOpen,
+    isCollapsing,
+  } = useNavbarContext();
   const { ref, className, children, ...restProps } = resolveProps(props);
 
   const theme = useResolveTheme(navbarTheme.collapse, rootTheme?.collapse, props.theme);

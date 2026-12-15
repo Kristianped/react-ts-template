@@ -1,6 +1,7 @@
 ﻿import { createContext, useContext } from 'react';
 
 import type { ThemeProps } from '@/types';
+
 import type { NavbarTheme } from './types.ts';
 
 export type NavbarContextValue = {
@@ -25,5 +26,3 @@ export const useNavbarContext = (): NavbarContextValue | never => {
   }
   return context;
 };
-
-

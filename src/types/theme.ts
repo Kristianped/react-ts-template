@@ -8,6 +8,7 @@ import type {
   BACKGROUND_COLOR,
   FOREGROUND_COLOR,
 } from '@/constants.ts';
+
 import type { TransformArray } from './transform.ts';
 
 export type DataTheme = (typeof DEFAULT_THEMES)[number];
@@ -37,7 +38,7 @@ export type BackgroundColors = {
   [K in BackgroundColor]: string;
 };
 
-export type ForegroundColor = (typeof FOREGROUND_COLOR[number]);
+export type ForegroundColor = (typeof FOREGROUND_COLOR)[number];
 export type ForegroundColors = {
   [K in ForegroundColor]: string;
 };

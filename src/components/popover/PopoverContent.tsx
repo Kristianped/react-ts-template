@@ -4,7 +4,8 @@ import {
   isBreakpoint,
   isNumber,
   resolveDataTheme,
-  resolveProps, resolveStyle,
+  resolveProps,
+  resolveStyle,
   useResolveTheme,
 } from '@/utils';
 

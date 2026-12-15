@@ -264,6 +264,8 @@ export const resolveBreakpointClasses = (value: ColumnProps) => {
   return extractBreakpointTheme(value, (breakpoint, value) => {
     if (isUndefined(value)) return '';
 
-    return breakpointSize(breakpoint, value.size) + ' ' + breakpointOffset(breakpoint, value.offset);
+    return (
+      breakpointSize(breakpoint, value.size) + ' ' + breakpointOffset(breakpoint, value.offset)
+    );
   });
 };

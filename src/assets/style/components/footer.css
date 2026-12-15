@@ -194,7 +194,7 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--footer-icon-color-hover)
+      color: var(--footer-icon-color-hover);
     }
 
     > svg {

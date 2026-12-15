@@ -14,9 +14,9 @@ import { useNavbarContext } from './NavbarContext.tsx';
 import { navbarTheme } from './theme.ts';
 import type { NavbarBrandTheme } from './types.ts';
 
-type Props = ThemeProps<NavbarBrandTheme> & { href?: string; };
+type Props = ThemeProps<NavbarBrandTheme> & { href?: string };
 
-export const NavbarBrand = Polymorphic<Props, 'a'>(props => {
+export const NavbarBrand = Polymorphic<Props, 'a'>((props) => {
   const { theme: rootTheme, dataTheme: rootDataTheme, closeMenu } = useNavbarContext();
   const { ref, as, children, className, onClick, ...restProps } = resolveProps(props);
   const { Component, rest } = usePolymorphic(as, restProps, 'a');

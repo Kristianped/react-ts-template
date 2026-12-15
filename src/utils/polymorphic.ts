@@ -1,4 +1,5 @@
 ﻿import type { ElementType } from 'react';
+
 import type { PolymorphicComponentType, PolymorphicRenderFunction } from '@/types';
 
 /**
@@ -13,11 +14,10 @@ export const Polymorphic = <
   RefAs extends ElementType = DefaultAs,
 >(
   render: PolymorphicRenderFunction<XP, DefaultAs, RefAs>,
-  displayName?: string,
+  displayName?: string
 ): PolymorphicComponentType<XP, DefaultAs, RefAs> => {
   const PolyComponent = render;
 
-  PolyComponent.displayName =
-    displayName ?? render.displayName ?? 'PolymorphicComponent';
+  PolyComponent.displayName = displayName ?? render.displayName ?? 'PolymorphicComponent';
   return PolyComponent;
 };

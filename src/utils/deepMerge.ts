@@ -16,7 +16,7 @@ export const deepMergeStrings = deepmergeCustom({
         if (parts.length === 0) continue;
 
         // add only unique strings; not contained in the 'stringMap'
-        const uniqueParts = parts.filter(part => !stringMap.has(part));
+        const uniqueParts = parts.filter((part) => !stringMap.has(part));
         uniqueStrings.push(...uniqueParts);
         parts.forEach((part) => stringMap.add(part));
       }

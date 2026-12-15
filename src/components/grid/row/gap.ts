@@ -1,4 +1,5 @@
 import type { Breakpoint } from '@/types';
+
 import type { GapTheme, GapBreakpoints, Gap } from './types.ts';
 
 const gapTheme: GapTheme = {

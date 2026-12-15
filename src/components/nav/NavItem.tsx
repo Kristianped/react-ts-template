@@ -14,9 +14,9 @@ import type { NavItemTheme } from './types.ts';
 
 type Props = ThemeProps<NavItemTheme>;
 
-export const NavItem = Polymorphic<Props, 'li'>(props => {
+export const NavItem = Polymorphic<Props, 'li'>((props) => {
   const { theme: rootTheme, dataTheme: rootDataTheme } = useNavContext();
-  const { ref, as, children, className, ...restProps} = resolveProps(props);
+  const { ref, as, children, className, ...restProps } = resolveProps(props);
   const { Component, rest } = usePolymorphic(as, restProps, 'li');
 
   const theme = useResolveTheme(navTheme.item, rootTheme?.item, props.theme);

@@ -10,5 +10,5 @@ export const popoverTheme: PopoverTheme = {
   item: {
     base: 'popover-item',
     details: 'details',
-  }
+  },
 };

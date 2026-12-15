@@ -1,4 +1,4 @@
-import type { JustifyContent, JustifyContentType, } from '@/types';
+import type { JustifyContent, JustifyContentType } from '@/types';
 
 const justify: JustifyContent = {
   none: '',

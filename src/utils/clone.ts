@@ -25,7 +25,7 @@ export const clone = <T>(input: T): T => {
           value: clone(tmp),
           configurable: true,
           enumerable: true,
-          writable: true
+          writable: true,
         });
       } else {
         copy[key] = isObject(tmp) ? clone(tmp) : tmp;

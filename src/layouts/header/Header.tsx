@@ -1,6 +1,6 @@
+import { FaHome } from '@react-icons/fontawesome5';
 import { useEffect } from 'react';
 import { Link, NavLink as RouterLink } from 'react-router';
-import { FaHome } from '@react-icons/fontawesome5';
 import { themeChange } from 'theme-change';
 
 import {

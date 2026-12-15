@@ -6,12 +6,11 @@ import {
   useResolveTheme,
   alignItems,
   alignSelf,
-  justifyContent
+  justifyContent,
 } from '@/utils';
 
 import { useGridContext } from '../GridContext.tsx';
 import { gridTheme } from '../theme.ts';
-
 import type { RowTheme, RowProps } from './types.ts';
 import { resolveBreakpointClasses, resolveGapClasses, resolveRowColumnClass } from './utils.ts';
 

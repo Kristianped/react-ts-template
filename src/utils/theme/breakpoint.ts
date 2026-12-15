@@ -5,7 +5,7 @@ import { hasKey, isObject, isString } from '../is';
 import { Predicate } from '../predicate.ts';
 
 export const isBreakpoint = (value: unknown): value is Breakpoint => {
-  return isString(value) && !!BREAKPOINTS.find(x => x === value);
+  return isString(value) && !!BREAKPOINTS.find((x) => x === value);
 };
 
 export const isBreakpointProps = (value: unknown): value is BreakpointProps => {
@@ -17,7 +17,7 @@ export const isBreakpointProps = (value: unknown): value is BreakpointProps => {
 
 type Extractor<T> = (breakpoint: Breakpoint, value?: T) => string;
 export const extractBreakpointTheme = <T>(value: BreakpointTheme<T>, extractor: Extractor<T>) =>
-  BREAKPOINTS.map(breakpoint => {
+  BREAKPOINTS.map((breakpoint) => {
     if (hasKey(value, breakpoint)) return extractor(breakpoint, value[breakpoint]);
     return '';
   }).join(' ');

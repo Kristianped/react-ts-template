@@ -14,4 +14,4 @@ export const useGridContext = (): GridContextValue => {
     return { theme: undefined, dataTheme: undefined };
   }
   return context;
-}
+};

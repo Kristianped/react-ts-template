@@ -39,9 +39,21 @@
   --color-border: var(--color-bg-4);
   --color-border-translucent: --transparent(var(--color-body), 15%);
   --color-border-bg: var(--color-bg-body);
-  --color-border-body: light-dark(--shade(var(--color-bg-body), 32%), --tint(var(--color-bg-body), 16%));
-  --color-border-muted: light-dark(--shade(var(--color-bg-body), 25%), --tint(var(--color-bg-body), 16%));
-  --color-border-emphasized: light-dark(--shade(var(--color-bg-body), 40%), --tint(var(--color-bg-body), 35%));
+  --color-border-body: light-dark(
+    --shade(var(--color-bg-body), 32%),
+    --tint(var(--color-bg-body), 16%)
+  );
+  --color-border-muted: light-dark(
+    --shade(var(--color-bg-body), 25%),
+    --tint(var(--color-bg-body), 16%)
+  );
+  --color-border-emphasized: light-dark(
+    --shade(var(--color-bg-body), 40%),
+    --tint(var(--color-bg-body), 35%)
+  );
 
-  --color-primary-focus-ring: light-dark(color-mix(in oklch, var(--color-primary) 50%, var(--color-bg-body)), color-mix(in oklch, var(--color-primary) 75%, var(--color-bg-body)));
+  --color-primary-focus-ring: light-dark(
+    color-mix(in oklch, var(--color-primary) 50%, var(--color-bg-body)),
+    color-mix(in oklch, var(--color-primary) 75%, var(--color-bg-body))
+  );
 }

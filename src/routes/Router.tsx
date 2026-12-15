@@ -30,7 +30,7 @@ const createRouter = ({ header, footer }: RouterProps) => {
         },
         {
           path: 'test',
-          Component: TestPage
+          Component: TestPage,
         },
         {
           path: '*',

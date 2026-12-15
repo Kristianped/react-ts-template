@@ -60,9 +60,21 @@ export const Navbar = (props: Props) => {
   const closeMenuImmediately = () => setMenuIsOpen(false);
 
   return (
-    <NavbarContext.Provider value={{ theme: props.theme, dataTheme, isMenuOpen, isCollapsing, openMenu, closeMenu, closeMenuImmediately }}>
+    <NavbarContext.Provider
+      value={{
+        theme: props.theme,
+        dataTheme,
+        isMenuOpen,
+        isCollapsing,
+        openMenu,
+        closeMenu,
+        closeMenuImmediately,
+      }}
+    >
       <nav ref={ref} data-theme={dataTheme} className={navClasses} {...restProps}>
-        <div data-theme={dataTheme} className={divClasses}>{children}</div>
+        <div data-theme={dataTheme} className={divClasses}>
+          {children}
+        </div>
       </nav>
     </NavbarContext.Provider>
   );

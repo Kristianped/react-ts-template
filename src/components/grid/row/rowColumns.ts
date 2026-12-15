@@ -1,4 +1,5 @@
 import type { Breakpoint } from '@/types';
+
 import type { RowColumnsTheme, RowColumns, RowColumnsBreakpoints } from './types.ts';
 
 const rowColumnsTheme: RowColumnsTheme = {

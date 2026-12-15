@@ -168,7 +168,8 @@
   flex-wrap: nowrap;
   justify-content: flex-start;
 
-  > .container, .container-fluid {
+  > .container,
+  .container-fluid {
     flex-wrap: nowrap;
     justify-content: flex-start;
   }
@@ -191,7 +192,8 @@
 
 @variant xs {
   .xs\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -215,7 +217,8 @@
 
 @variant sm {
   .sm\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -239,7 +242,8 @@
 
 @variant md {
   .md\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -263,7 +267,8 @@
 
 @variant lg {
   .lg\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -287,7 +292,8 @@
 
 @variant xl {
   .xl\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -311,7 +317,8 @@
 
 @variant 2xl {
   .\32xl\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }
@@ -335,7 +342,8 @@
 
 @variant 3xl {
   .\33xl\:navbar-expand {
-    > .container, .container-fluid {
+    > .container,
+    .container-fluid {
       flex-wrap: nowrap;
       justify-content: flex-start;
     }

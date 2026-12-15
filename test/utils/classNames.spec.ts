@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+
 import { classNames } from '@/utils';
 
 test('joins string values while trimming and deduplicating names', () => {
@@ -28,9 +29,8 @@ test('ignores inherited properties when building classes from objects', () => {
 
 test('uses custom toString results when provided', () => {
   const value = {
-    toString: () => 'custom-class'
+    toString: () => 'custom-class',
   };
 
   expect(classNames(value, 'primary', null)).toBe('custom-class primary');
 });
-

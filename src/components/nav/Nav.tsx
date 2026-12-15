@@ -7,7 +7,8 @@ import {
   Polymorphic,
   usePolymorphic,
   isTruthy,
-  useResolveTheme, justifyContent,
+  useResolveTheme,
+  justifyContent,
 } from '@/utils';
 
 import { NavContext } from './NavContext.tsx';

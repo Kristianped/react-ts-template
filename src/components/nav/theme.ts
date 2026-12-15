@@ -7,19 +7,19 @@ export const navTheme: NavTheme = {
     variant: {
       none: '',
       tabs: 'nav-tabs',
-      underline: 'nav-underline'
+      underline: 'nav-underline',
     },
     alignment: {
       none: '',
       vertical: 'flex-col',
       fill: 'nav-fill',
-      justified: 'nav-justified'
-    }
+      justified: 'nav-justified',
+    },
   },
   item: {
-    base: 'nav-item'
+    base: 'nav-item',
   },
   link: {
-    base: 'nav-link'
-  }
+    base: 'nav-link',
+  },
 };

@@ -1,7 +1,8 @@
 import type { ForegroundColor, ThemeProps } from '@/types';
 import {
   classNames,
-  Polymorphic, resolveColorVariables,
+  Polymorphic,
+  resolveColorVariables,
   resolveDataTheme,
   resolveProps,
   usePolymorphic,
@@ -23,8 +24,20 @@ type Props = ThemeProps<FooterCopyrightTheme> & {
 };
 const fullYear = new Date().getFullYear();
 export const FooterCopyright = Polymorphic<Props, 'a', 'div'>((props) => {
-  const { theme: rootTheme, dataTheme: rootDt, } = useFooterContext();
-  const { ref, as, by, year = fullYear, color, linkColor, linkColorHover, linkColorFocus, className, style, ...restProps } = resolveProps(props);
+  const { theme: rootTheme, dataTheme: rootDt } = useFooterContext();
+  const {
+    ref,
+    as,
+    by,
+    year = fullYear,
+    color,
+    linkColor,
+    linkColorHover,
+    linkColorFocus,
+    className,
+    style,
+    ...restProps
+  } = resolveProps(props);
   const { Component, rest } = usePolymorphic(as, restProps, 'a');
 
   const theme = useResolveTheme(footerTheme.copyright, rootTheme?.copyright, props.theme);
@@ -42,7 +55,9 @@ export const FooterCopyright = Polymorphic<Props, 'a', 'div'>((props) => {
     <div ref={ref} data-theme={dataTheme} className={classes} style={css}>
       © {year}
       <Component data-theme={dataTheme} className={theme.link} {...rest}>
-        <span data-theme={dataTheme} className={theme.text}>{by}</span>
+        <span data-theme={dataTheme} className={theme.text}>
+          {by}
+        </span>
       </Component>
     </div>
   );

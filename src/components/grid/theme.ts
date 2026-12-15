@@ -1,7 +1,4 @@
-import type {
-  ContainerType,
-  GridTheme,
-} from './types.ts';
+import type { ContainerType, GridTheme } from './types.ts';
 
 export const containerType: ContainerType = {
   default: 'container',
@@ -12,11 +9,11 @@ export const containerType: ContainerType = {
   lg: 'lg:container',
   xl: 'xl:container',
   '2xl': '2xl:container',
-  '3xl': '3xl:container'
+  '3xl': '3xl:container',
 };
 
 export const gridTheme: GridTheme = {
   container: '',
   row: 'row',
-  column: ''
+  column: '',
 };

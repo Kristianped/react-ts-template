@@ -1,6 +1,10 @@
 import type {
-  AlignSelfType, BreakpointTheme, NumberRange, TransformArray,
-  TransformRecordWithBreakpoints, Union2Tuple,
+  AlignSelfType,
+  BreakpointTheme,
+  NumberRange,
+  TransformArray,
+  TransformRecordWithBreakpoints,
+  Union2Tuple,
 } from '@/types';
 
 export type Size = NumberRange<1, 13> | 'auto';

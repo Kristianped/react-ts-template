@@ -4,13 +4,13 @@
 }
 
 @custom-variant xs {
-  @media (width >= 20rem){
+  @media (width >= 20rem) {
     @slot;
   }
 }
 
 @custom-variant 3xl {
-  @media (width >= 120rem){
+  @media (width >= 120rem) {
     @slot;
   }
 }

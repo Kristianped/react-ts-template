@@ -1,6 +1,7 @@
 import type { BorderColor, ThemedComponentProps } from '@/types';
 import {
-  classNames, resolveColorVariables,
+  classNames,
+  resolveColorVariables,
   resolveDataTheme,
   resolveProps,
   useResolveTheme,
@@ -22,7 +23,7 @@ export const FooterDivider = (props: Props) => {
   const theme = useResolveTheme(footerTheme.divider, rootTheme?.divider, props.theme);
   const dataTheme = resolveDataTheme(rootDt, props.dataTheme);
   const classes = classNames(theme.base, className);
-  const css = resolveColorVariables(style, {name: '--footer-divider-color', border})
+  const css = resolveColorVariables(style, { name: '--footer-divider-color', border });
 
   return <hr ref={ref} data-theme={dataTheme} className={classes} style={css} {...rest} />;
 };

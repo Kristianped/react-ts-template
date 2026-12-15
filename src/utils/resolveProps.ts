@@ -1,8 +1,9 @@
-﻿import type { WithoutThemeProps } from '@/types';
-import { hasKey, isUndefined } from './is';
-import { BREAKPOINTS } from '@/constants.ts';
+﻿import { BREAKPOINTS } from '@/constants.ts';
+import type { WithoutThemeProps } from '@/types';
 
-export const resolveProps = <T extends object> (props: T): WithoutThemeProps<T> => {
+import { hasKey, isUndefined } from './is';
+
+export const resolveProps = <T extends object>(props: T): WithoutThemeProps<T> => {
   return omit(props, 'theme', 'dataTheme', ...BREAKPOINTS);
 };
 
@@ -19,7 +20,10 @@ export const resolveProps = <T extends object> (props: T): WithoutThemeProps<T> 
  * const obj = { a: 1, b: 3, c: 9 };
  * omit(obj, 'a', 'c') => { b: 3 }
  */
-export const omit = <T extends object, K extends string[]>(object: T, ...paths: K): Pick<T, Exclude<keyof T, K[number]>> => {
+export const omit = <T extends object, K extends string[]>(
+  object: T,
+  ...paths: K
+): Pick<T, Exclude<keyof T, K[number]>> => {
   if (paths.length === 0) return object;
   else if (paths.length === 1) {
     const key = paths[0];
@@ -42,5 +46,3 @@ export const omit = <T extends object, K extends string[]>(object: T, ...paths: 
     return omit(object, ...paths);
   }
 };
-
-

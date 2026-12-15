@@ -14,4 +14,4 @@ export const useNavContext = () => {
     throw new Error('useNavContext can only be used inside the NavContext provider');
   }
   return context;
-}
+};

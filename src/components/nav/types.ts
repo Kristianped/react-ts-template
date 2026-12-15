@@ -2,7 +2,7 @@
   root: NavRootTheme;
   item: NavItemTheme;
   link: NavLinkTheme;
-}
+};
 
 export type NavRootTheme = {
   base: string;
@@ -22,7 +22,7 @@ export type NavVariant = {
   none: string;
   tabs: string;
   underline: string;
-}
+};
 
 export type NavItemTheme = {
   base: string;

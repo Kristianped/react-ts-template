@@ -1,9 +1,11 @@
 import type {
   AlignItemsType,
-  AlignSelfType, BreakpointTheme,
+  AlignSelfType,
+  BreakpointTheme,
   JustifyContentType,
   NumberRange,
-  TransformArray, TransformRecordWithBreakpoints,
+  TransformArray,
+  TransformRecordWithBreakpoints,
   Union2Tuple,
 } from '@/types';
 

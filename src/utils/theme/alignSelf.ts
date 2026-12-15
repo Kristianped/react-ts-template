@@ -1,4 +1,4 @@
-import type { AlignSelf, AlignSelfType, } from '@/types';
+import type { AlignSelf, AlignSelfType } from '@/types';
 
 const align: AlignSelf = {
   none: '',
