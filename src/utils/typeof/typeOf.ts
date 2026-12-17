@@ -45,6 +45,10 @@ export const typeOf = <T>(val: T): TypeOf<T> => {
   const ctorName = constructorName(val);
   if (ctorName) {
     switch (ctorName) {
+      case 'Object':
+        return 'object' as TypeOf<T>;
+      case 'Array':
+        return 'array' as TypeOf<T>;
       case 'Symbol':
         return 'symbol' as TypeOf<T>;
       case 'Promise':
@@ -68,6 +72,7 @@ export const typeOf = <T>(val: T): TypeOf<T> => {
     case '[object Object]': {
       if (ctorName && ctorName !== 'Object')
         return ctorName.toLowerCase().replace(/\s/g, '') as TypeOf<T>;
+
       return 'object' as TypeOf<T>;
     }
     case '[object Map Iterator]':

@@ -10,10 +10,11 @@ export const deepMergeStrings = deepmergeCustom({
       const uniqueStrings: string[] = [];
 
       for (const value of strings) {
-        // split the string on whitespace
-        const parts = [...new Set(value.trim().split(/\s+/))];
+        const trimmed = value.trim();
+        if (!trimmed) continue;
 
-        if (parts.length === 0) continue;
+        // split the string on whitespace
+        const parts = [...new Set(trimmed.split(/\s+/))];
 
         // add only unique strings; not contained in the 'stringMap'
         const uniqueParts = parts.filter((part) => !stringMap.has(part));

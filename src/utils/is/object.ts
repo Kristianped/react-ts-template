@@ -1,5 +1,4 @@
 import { typeOf } from '../typeof';
-import { isMap, isSet } from './collection.ts';
 import { isFunction } from './function.ts';
 import { isNull } from './primitive.ts';
 
@@ -8,13 +7,11 @@ export const isObject = (value: unknown): value is object =>
 
 export const isEmptyObject = <K extends PropertyKey = string>(
   value: unknown
-): value is Record<K, never> =>
-  isObject(value) && !isMap(value) && !isSet(value) && Object.keys(value).length === 0;
+): value is Record<K, never> => isObject(value) && Object.keys(value).length === 0;
 
 export const isNonEmptyObject = <K extends PropertyKey = string, V = unknown>(
   value: unknown
-): value is Record<K, V> =>
-  isObject(value) && !isMap(value) && !isSet(value) && Object.keys(value).length > 0;
+): value is Record<K, V> => isObject(value) && Object.keys(value).length > 0;
 
 export const hasKey = <K extends PropertyKey = string, V = unknown>(
   value: unknown,

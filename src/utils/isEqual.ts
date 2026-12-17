@@ -20,7 +20,7 @@ export const isEqual = (a: unknown, b: unknown): boolean => {
 
   const compare = (x: any, y: any): boolean => {
     if (x === y) return true;
-    if (typeof x !== typeof b) return false;
+    if (typeof x !== typeof y) return false;
     if (!isObject(x) || !isObject(y)) return false;
     if (mark(x, y)) return true;
 

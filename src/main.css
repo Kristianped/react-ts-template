@@ -10,49 +10,13 @@
 @import './assets/style/functions.css';
 
 /** Colors */
-@import './assets/style/colors.css' layer(theme);
+@import './assets/style/theme/colors.css' layer(theme);
 
 /** Import DaisyUI */
-@plugin 'daisyui' {
-  themes: all;
-  exclude: navbar, footer;
-}
-@plugin 'daisyui/theme' {
-  name: 'wastedfarm';
-  default: true;
-  color-scheme: 'dark';
-  --color-base-100: var(--color-gray-975);
-  --color-base-200: var(--color-gray-900);
-  --color-base-300: var(--color-gray-800);
-  --color-base-content: var(--color-gray-50);
-  --color-primary: var(--color-blue-800);
-  --color-primary-content: oklch(88.34% 0.019 251.473);
-  --color-secondary: var(--color-gray-400);
-  --color-secondary-content: oklch(12.818% 0.005 229.389);
-  --color-accent: var(--color-violet-600);
-  --color-accent-content: oklch(88.34% 0.019 251.473);
-  --color-neutral: var(--color-gray-700);
-  --color-neutral-content: oklch(85.488% 0.002 253.041);
-  --color-info: var(--color-cyan-600);
-  --color-info-content: oklch(12.523% 0.028 240.033);
-  --color-success: var(--color-emerald-400);
-  --color-success-content: oklch(14.045% 0.018 156.596);
-  --color-warning: var(--color-amber-500);
-  --color-warning-content: oklch(15.496% 0.023 81.519);
-  --color-error: var(--color-red-700);
-  --color-error-content: oklch(90.322% 0.029 29.674);
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
+@import './assets/style/daisy.css';
 
 /** Theme variables */
-@import './assets/style/theme.css' layer(theme);
+@import './assets/style/theme/variables.css' layer(theme);
 
 /** Custom preflight */
 @import './assets/style/preflight.css' layer(base);

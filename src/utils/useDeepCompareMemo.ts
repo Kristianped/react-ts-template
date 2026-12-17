@@ -4,7 +4,7 @@ import { isEqual } from './isEqual.ts';
 
 export const useDeepCompareMemo = <T>(factory: () => T, dependencies: DependencyList): T => {
   const [prevDependencies, setPrevDependencies] = useState(dependencies);
-  const [resultState, setResultState] = useState(factory());
+  const [resultState, setResultState] = useState<T>(factory);
 
   if (!isEqual(dependencies, prevDependencies)) {
     setPrevDependencies(dependencies);

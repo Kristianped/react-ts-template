@@ -12,6 +12,6 @@ export const isTruthy = <T>(value: T | Falsy): value is T => Boolean(value);
 export const isNumber = (value: unknown): value is number => typeof value === 'number';
 export const isPositiveNumber = (value: unknown): value is PositiveNumber =>
   isNumber(value) && value > 0;
-export const isInteger = (value: unknown): value is Integer => Number.isInteger(value);
+export const isInteger = (value: unknown): value is Integer => Number.isSafeInteger(value);
 export const isPositiveInteger = (value: unknown): value is PositiveInteger =>
   isInteger(value) && value > 0;

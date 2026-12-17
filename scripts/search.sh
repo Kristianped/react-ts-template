@@ -2,6 +2,18 @@
 
 CURRENT_DIR=$(pwd)
 directories=()
+INDEX_DIR=".semantic-index"
+PYTHON_EXECUTABLE=""
+
+_find_bin_dir() {
+  if [ -d "$INDEX_DIR/env/Scripts" ]; then
+    # Windows
+    PYTHON_EXECUTABLE="$INDEX_DIR/env/Scripts/python.exe"
+  else
+    # Linux / MacOS
+    PYTHON_EXECUTABLE="$INDEX_DIR/env/bin/python"
+  fi
+}
 
 _usage() {
   cat <<\EOF
@@ -42,7 +54,8 @@ _parse_args() {
 _parse_args "$@"
 
 if cd "$CURRENT_DIR" >/dev/null 2>&1; then
-  .semantic-index/env/bin/python scripts/semantic_search.py search "\"${directories[*]}\"" --limit 20
+  _find_bin_dir
+  "$PYTHON_EXECUTABLE" scripts/semantic_search.py search "\"${directories[*]}\"" --limit 20
   cd - >/dev/null 2>&1 || return 1
 else
   exit 1

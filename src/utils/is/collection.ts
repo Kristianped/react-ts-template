@@ -35,6 +35,6 @@ export const isAsyncGenerator = (value: unknown): value is AsyncGenerator =>
   typeOf(value) === 'asyncgenerator';
 
 export const isIterable = <T = unknown>(value: unknown): value is Iterable<T> =>
-  typeOf(value) === 'iterable';
+  !!(value && typeof (value as Iterable<T>)[Symbol.iterator] === 'function');
 export const isAsyncIterable = <T = unknown>(value: unknown): value is AsyncIterable<T> =>
-  typeOf(value) === 'asynciterable';
+  !!(value && typeof (value as AsyncIterable<T>)[Symbol.asyncIterator] === 'function');

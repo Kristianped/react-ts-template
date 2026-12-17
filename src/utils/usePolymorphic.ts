@@ -1,6 +1,7 @@
 ﻿import { type ComponentPropsWithoutRef, type ElementType, useRef } from 'react';
 
 import { isFalsy, isString } from './is';
+import { omit } from './resolveProps';
 
 type PolymorphReturn = {
   as: ElementType;
@@ -35,6 +36,7 @@ export const usePolymorphicProps = <
   defaultAs?: D
 ): PolymorphReturn => {
   const href = rest?.href;
+  const restProps = omit(rest || {}, 'as', 'href');
 
   if (asProp) {
     if (asProp === 'a') {
@@ -48,14 +50,14 @@ export const usePolymorphicProps = <
       return {
         as: 'a' as ElementType,
         href: isString(href) ? href : undefined,
-        ...rest,
+        ...restProps,
       };
     }
 
     return {
       as: asProp,
       href: href || undefined,
-      ...rest,
+      ...restProps,
     };
   }
 
@@ -63,13 +65,13 @@ export const usePolymorphicProps = <
     return {
       as: 'a',
       href,
-      ...rest,
+      ...restProps,
     };
   }
 
   return {
     as: defaultAs || 'div',
-    ...rest,
+    ...restProps,
   };
 };
 
